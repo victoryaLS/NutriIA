@@ -44,13 +44,28 @@ formulario.addEventListener("submit", async (event) => {
         }
 
         if (!conteudo.cardapio) {
-            throw new Error("A inteligência artificial não retornou um cardápio.");
+            throw new Error(
+                "A inteligência artificial não retornou um cardápio."
+            );
         }
 
-        // Exibe a resposta da inteligência artificial
-        resultado.textContent = conteudo.cardapio;
+        // Formata a resposta da inteligência artificial
+        resultado.classList.add("cardapio-formatado");
+
+        if (typeof marked !== "undefined" &&
+            typeof DOMPurify !== "undefined") {
+
+            resultado.innerHTML = DOMPurify.sanitize(
+                marked.parse(conteudo.cardapio)
+            );
+
+        } else {
+            resultado.textContent = conteudo.cardapio;
+        }
 
     } catch (erro) {
+
+        resultado.classList.remove("cardapio-formatado");
 
         resultado.textContent =
             "Não foi possível gerar o cardápio. " +
