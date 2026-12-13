@@ -1,11 +1,25 @@
 
 require("dotenv").config();
 
+const rateLimit = require("express-rate-limit");
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
+
+const limiteAPI = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        erro: "Limite de solicitações atingido. Tente novamente em 15 minutos."
+    }
+});
+
+app.use("/api/cardapio", limiteAPI);
 const PORT = process.env.PORT || 3000;
 
 const ai = new GoogleGenAI({
