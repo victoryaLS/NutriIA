@@ -1,39 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriIA | Alimentação Inteligente</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NutriIA | Alimentação inteligente</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-    <header>
-        <div class="logo">🌿 NutriIA</div>
-        <span>Alimentação inteligente</span>
+    <header><a class="logo" href="#">🌿 NutriIA<span>.</span></a>
+        <nav><a href="#planejar">Planejar</a><a href="#sobre">Sobre</a></nav>
     </header>
-
     <main>
         <section class="hero">
-            <span class="tag">INTELIGÊNCIA ARTIFICIAL</span>
-            <h1>Sua alimentação, do seu jeito.</h1>
-            <p>
-                Crie cardápios personalizados de acordo
-                com seus objetivos, preferências e rotina.
-            </p>
+            <div><span class="tag">NUTRIÇÃO & TECNOLOGIA</span>
+                <h1>Comer bem começa com boas escolhas.</h1>
+                <p>Planeje suas refeições de forma inteligente, econômica e personalizada.</p><a class="cta"
+                    href="#planejar">Começar meu planejamento →</a>
+            </div>
+            <div class="hero-art" role="img" aria-label="Ilustração de prato com alimentos variados">🥗</div>
         </section>
+        <section class="benefits">
+            <div>✦ <b>Personalizado</b><small>Para sua rotina</small></div>
+            <div>◈ <b>Econômico</b><small>Para seu orçamento</small></div>
+            <div>♡ <b>Equilibrado</b><small>Ideias para o dia a dia</small></div>
+        </section>
+        <section class="panel" id="planejar"><span class="tag">01 / SEU PERFIL</span>
+            <h2>Vamos personalizar sua alimentação?</h2>
+            <p>Conte um pouco sobre suas preferências. Não informe dados pessoais ou médicos.</p>
+            <form id="formCardapio">
 
-        <section class="container">
-            <div class="formulario">
-
-                <h2>Personalize seu cardápio</h2>
-                <p>Conte um pouco sobre suas preferências.</p>
-
-                <form id="formCardapio">
-
-                    <label for="objetivo">Qual é seu objetivo?</label>
+                <div class="field"><label for="objetivo">Qual é seu objetivo?</label>
                     <select id="objetivo" required>
                         <option value="">Selecione seu objetivo</option>
                         <option value="Alimentação equilibrada">
@@ -52,18 +50,21 @@
                             Melhorar a rotina alimentar
                         </option>
                     </select>
+                </div>
 
-                    <label for="preferencias">
+                <div class="field"><label for="preferencias">
                         Preferências alimentares
                     </label>
                     <textarea id="preferencias" placeholder="Ex.: frutas, frango, legumes..."></textarea>
+                </div>
 
-                    <label for="restricoes">
+                <div class="field"><label for="restricoes">
                         Restrições alimentares
                     </label>
                     <textarea id="restricoes" placeholder="Ex.: vegetariano, alergia a amendoim..."></textarea>
+                </div>
 
-                    <label for="orcamento">
+                <div class="field"><label for="orcamento">
                         Orçamento diário
                     </label>
                     <select id="orcamento">
@@ -73,8 +74,9 @@
                         <option value="R$ 40 a R$ 60">R$ 40 a R$ 60</option>
                         <option value="Acima de R$ 60">Acima de R$ 60</option>
                     </select>
+                </div>
 
-                    <label for="refeicoes">
+                <div class="field"><label for="refeicoes">
                         Quantidade de refeições por dia
                     </label>
                     <select id="refeicoes" required>
@@ -84,47 +86,34 @@
                         <option value="5">5 refeições</option>
                         <option value="6">6 refeições</option>
                     </select>
+                </div>
 
-                    <label for="alimentos">
+                <div class="field"><label for="alimentos">
                         Alimentos disponíveis em casa
                     </label>
                     <textarea id="alimentos" placeholder="Ex.: arroz, feijão, ovos, banana..."></textarea>
-
-                    <button type="submit" id="btnGerar">
-                        ✨ Gerar meu cardápio
-                    </button>
-
-                </form>
-            </div>
-
-            <div class="resultado">
-                <h2>Seu cardápio personalizado</h2>
-
-                <div id="carregando" hidden>
-                    Gerando seu cardápio com inteligência artificial...
                 </div>
 
-                <div id="resultado">
-                    <p>
-                        Preencha o formulário para receber
-                        suas sugestões de alimentação.
-                    </p>
-                </div>
+                <button type="submit" id="btnGerar">
+                    ✨ Gerar meu cardápio
+                </button>
+
+            </form>
+        </section>
+        <section class="panel" id="painelResultado"><span class="tag">02 / SEU PLANEJAMENTO</span>
+            <h2>Seu cardápio personalizado</h2>
+            <div id="carregando" hidden role="status"><span class="spinner"></span> Preparando suas sugestões...</div>
+            <div id="resultado" aria-live="polite">
+                <p class="empty">🌱 Seu planejamento aparecerá aqui após preencher o formulário.</p>
             </div>
+            <div id="acoes" hidden><button type="button" id="imprimir">Salvar em PDF</button><a class="cta secondary"
+                    href="#planejar">Novo cardápio</a></div>
         </section>
     </main>
-
-    <footer>
-        <p>NutriIA © 2026 — Alimentação e Tecnologia</p>
-        <small>
-            Sugestões educativas destinadas a adultos.
-            Não substituem acompanhamento nutricional.
-            Não informe dados pessoais ou médicos.
-        </small>
+    <footer id="sobre"><b>🌿 NutriIA © 2026</b>
+        <p>Sugestões educativas para adultos. Não substituem acompanhamento nutricional. Restrições e alergias exigem
+            conferência dos ingredientes e orientação profissional.</p>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
     <script src="script.js"></script>
 </body>
 

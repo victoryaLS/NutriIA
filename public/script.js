@@ -1,84 +1,11 @@
-
-const formulario = document.getElementById("formCardapio");
-const resultado = document.getElementById("resultado");
-const carregando = document.getElementById("carregando");
-const botao = document.getElementById("btnGerar");
-
-formulario.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    // Coleta os dados do formulário
-    const dados = {
-        objetivo: document.getElementById("objetivo").value,
-        preferencias: document.getElementById("preferencias").value,
-        restricoes: document.getElementById("restricoes").value,
-        orcamento: document.getElementById("orcamento").value,
-        refeicoes: document.getElementById("refeicoes").value,
-        alimentos: document.getElementById("alimentos").value
-    };
-
-    // Exibe o carregamento
-    carregando.hidden = false;
-    resultado.textContent = "";
-    botao.disabled = true;
-    botao.textContent = "Gerando cardápio...";
-
-    try {
-
-        // Envia os dados para o servidor
-        const resposta = await fetch("/api/cardapio", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dados)
-        });
-
-        const conteudo = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(
-                conteudo.erro || "Erro ao gerar o cardápio."
-            );
-        }
-
-        if (!conteudo.cardapio) {
-            throw new Error(
-                "A inteligência artificial não retornou um cardápio."
-            );
-        }
-
-        // Formata a resposta da inteligência artificial
-        resultado.classList.add("cardapio-formatado");
-
-        if (typeof marked !== "undefined" &&
-            typeof DOMPurify !== "undefined") {
-
-            resultado.innerHTML = DOMPurify.sanitize(
-                marked.parse(conteudo.cardapio)
-            );
-
-        } else {
-            resultado.textContent = conteudo.cardapio;
-        }
-
-    } catch (erro) {
-
-        resultado.classList.remove("cardapio-formatado");
-
-        resultado.textContent =
-            "Não foi possível gerar o cardápio. " +
-            erro.message;
-
-        console.error(erro);
-
-    } finally {
-
-        carregando.hidden = true;
-        botao.disabled = false;
-        botao.textContent = "✨ Gerar meu cardápio";
-
-    }
-
-});
+const formulario = document.getElementById('formCardapio');
+const resultado = document.getElementById('resultado');
+const carregando = document.getElementById('carregando');
+const botao = document.getElementById('btnGerar');
+const acoes = document.getElementById('acoes');
+function el(tag, text, cls) { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; }
+function lista(items) { const ul = el('ul'); items.forEach(i => ul.append(el('li', i))); return ul; }
+function secao(titulo, conteudo) { const d = el('details'); d.append(el('summary', titulo), conteudo); return d; }
+function render(plano) { resultado.replaceChildren(el('p', plano.resumo)); const grid = el('div', undefined, 'meal-grid'); plano.refeicoes.forEach((r, i) => { const card = el('article', undefined, 'meal'); const head = el('div', ['☀️', '🥗', '🍎', '🍲', '🌙', '🌿'][i] + '  ' + r.nome, 'meal-head'); const body = el('div', undefined, 'meal-body'); body.append(el('h3', r.prato), lista(r.ingredientes), secao('Modo de preparo', el('p', r.preparo))); card.append(head, body); grid.append(card); }); resultado.append(grid); const compras = el('div', undefined, 'shopping'); plano.compras.forEach(item => { const label = el('label'); const check = el('input'); check.type = 'checkbox'; label.append(check, el('span', item)); compras.append(label); }); const shopping = secao('🛒 Lista de compras', compras); shopping.open = true; resultado.append(shopping, secao('Alternativas econômicas', lista(plano.alternativas)), secao('Dicas de organização', lista(plano.dicas)), el('p', plano.aviso, 'notice'), el('p', 'Confira todos os ingredientes e possíveis traços de alérgenos. A IA pode errar; estas sugestões não substituem orientação profissional.', 'notice')); acoes.hidden = false; }
+formulario.addEventListener('submit', async event => { event.preventDefault(); const dados = Object.fromEntries(['objetivo', 'preferencias', 'restricoes', 'orcamento', 'refeicoes', 'alimentos'].map(k => [k, document.getElementById(k).value])); carregando.hidden = false; acoes.hidden = true; resultado.replaceChildren(); botao.disabled = true; botao.textContent = 'Gerando cardápio...'; document.getElementById('painelResultado').scrollIntoView({ block: 'start' }); try { const resposta = await fetch('/api/cardapio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }); const conteudo = await resposta.json(); if (!resposta.ok) throw new Error(conteudo.erro || 'Erro ao gerar cardápio.'); if (!conteudo.cardapio || !Array.isArray(conteudo.cardapio.refeicoes)) throw new Error('Resposta incompleta da IA.'); render(conteudo.cardapio); } catch (erro) { resultado.replaceChildren(el('p', 'Não foi possível gerar o cardápio. ' + erro.message, 'error')); } finally { carregando.hidden = true; botao.disabled = false; botao.textContent = '✨ Gerar meu cardápio'; } });
+let estados = []; window.addEventListener('beforeprint', () => { estados = Array.from(resultado.querySelectorAll('details')).map(d => [d, d.open]); estados.forEach(([d]) => d.open = true); }); window.addEventListener('afterprint', () => estados.forEach(([d, open]) => d.open = open)); document.getElementById('imprimir').addEventListener('click', () => window.print());
