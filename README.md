@@ -42,6 +42,8 @@ O NutriIA busca facilitar esse planejamento utilizando Inteligência Artificial 
 | Google Gemini | Geração inteligente de cardápios |
 | Dotenv | Gerenciamento de variáveis de ambiente |
 | GitHub | Versionamento e compartilhamento do código |
+| Render | Hospedagem da aplicação web |
+| Express Rate Limit | Limitação de requisições à API |
 
 ## 🧠 Inteligência Artificial
 
@@ -173,6 +175,16 @@ A chave da API é armazenada em uma variável de ambiente e não deve ser public
 O arquivo `.gitignore` impede o versionamento do arquivo `.env`.
 
 Não devem ser utilizados dados pessoais ou médicos reais durante os testes.
+
+
+## 🌐 Acesse o sistema
+
+O NutriIA está disponível online por meio da plataforma Render.
+
+🔗 [Acessar NutriIA](https://nutriia-cbsn.onrender.com/)
+
+Por utilizar uma hospedagem gratuita, o sistema pode demorar alguns segundos para iniciar após um período de inatividade.
+
 
 ## 📋 Aviso
 
