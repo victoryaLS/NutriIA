@@ -144,7 +144,7 @@ http://localhost:3000
 Foram definidos três cenários para avaliar o sistema:
 
 1. Alimentação equilibrada.
-2. Alimentação econômica.
+2. Ganho de massa muscular vegetariano.
 3. Alimentação com múltiplas restrições e informações contraditórias.
 
 Os cenários utilizam dados fictícios para preservar a privacidade dos usuários.
